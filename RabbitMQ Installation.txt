@@ -1,0 +1,92 @@
+RabbitMQ Installation
+How to Install RabbitMQ on Windows
+RabbitMQ requires Erlang to be installed first, then RabbitMQ itself.
+________________________________________
+Step 1: Install Erlang/OTP
+Download Erlang
+1.	Visit: https://www.erlang.org/downloads
+2.	Or direct link: https://erlang.org/download/otp_win64_26.2.5.exe
+3.	Download the Windows 64-bit Binary File (e.g., otp_win64_26.x.exe)
+Install Erlang
+4.	Run the downloaded .exe installer
+5.	Important: Note the installation path (default: C:\Program Files\Erlang OTP\erts-14.x)
+6.	Accept the license agreement
+7.	Choose installation directory (keep default)
+8.	Click Install
+9.	Complete the installation
+Set Erlang Environment Variable
+# Run as Administrator
+# Set ERLANG_HOME environment variable
+[System.Environment]::SetEnvironmentVariable('ERLANG_HOME', 'C:\Program Files\Erlang OTP', 'Machine')
+
+# Or manually:
+# 1. Search "Environment Variables" in Windows
+# 2. Click "Environment Variables"
+# 3. Under "System variables", click "New"
+# 4. Variable name: ERLANG_HOME
+# 5. Variable value: C:\Program Files\Erlang OTP
+# Run as Administrator
+
+# Find the erts version
+$ertsPath = Get-ChildItem "C:\Program Files\Erlang OTP" -Directory -Filter "erts-*" | Select-Object -First 1 -ExpandProperty FullName
+
+# Add to PATH
+$currentPath = [System.Environment]::GetEnvironmentVariable('Path', 'Machine')
+[System.Environment]::SetEnvironmentVariable('Path', "$currentPath;$ertsPath\bin", 'Machine')
+Verify Erlang Installation
+# Open new PowerShell window (to reload environment variables)
+erl -version
+
+# Output should show Erlang version
+________________________________________
+Step 2: Install RabbitMQ
+Download RabbitMQ
+10.	Visit: https://www.rabbitmq.com/download.html
+11.	Click Windows Installer (e.g., rabbitmq-server-3.13.0.exe)
+12.	Download the latest stable version
+Install RabbitMQ
+13.	Run the downloaded .exe installer
+14.	Accept the license agreement
+15.	Choose installation directory (default: C:\Program Files\RabbitMQ Server)
+16.	Click Install
+17.	✅ RabbitMQ will automatically install as a Windows Service
+________________________________________
+Step 3: Enable RabbitMQ Management Plugin
+The Management Plugin provides a web-based UI for managing RabbitMQ.
+# Run as Administrator
+cd "C:\Program Files\RabbitMQ Server\rabbitmq_server-3.13.0\sbin"
+
+# Enable management plugin
+.\rabbitmq-plugins.bat enable rabbitmq_management
+
+# Restart RabbitMQ service
+Restart-Service RabbitMQ
+Alternative (if sbin path is in PATH):
+rabbitmq-plugins enable rabbitmq_management
+net stop RabbitMQ && net start RabbitMQ
+________________________________________
+Step 4: Verify Installation
+Check RabbitMQ Service
+# Check service status
+Get-Service RabbitMQ
+
+# Output should show:
+# Status   Name               DisplayName
+# ------   ----               -----------
+# Running  RabbitMQ           RabbitMQ
+
+# Start service (if not running)
+Start-Service RabbitMQ
+
+# Stop service
+Stop-Service RabbitMQ
+
+# Restart service
+Restart-Service RabbitMQ
+Access RabbitMQ Management UI
+18.	Open browser and go to: http://localhost:15672
+19.	Default credentials:
+	Username: guest
+	Password: guest
+20.	You should see the RabbitMQ Management Dashboard
+________________________________________

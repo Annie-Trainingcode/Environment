@@ -1,0 +1,31 @@
+Manual Installation (Portable)
+Step 1: Download ZIP
+1.	Visit: https://www.mongodb.com/try/download/community
+2.	Select Package: Msi
+3.	Download 
+Installation Steps for MongoDB
+When Installing MongoDB Community Edition:
+Step-by-step:
+1.	Run MongoDB Installer (mongodb-windows-x86_64-8.0.x-signed.msi)
+2.	Setup Type: Choose Complete
+3.	Service Configuration Screen:
+
+4.	Select:  Run service as Network Service user
+5.	Install MongoDB Compass: ✅Recommended (GUI tool)
+6.	Click Next → Install
+________________________________________
+
+For Your Project Configuration
+Since you're using localhost for all services (MongoDB, Redis, RabbitMQ, Kafka), Network Service User is perfect because:
+All services are on localhost → Network Service User has full access 
+________________________________________
+After Installation - Verify
+
+1.	Open MongoDB Compass (should be installed with MongoDB)
+2.	Connect: mongodb://localhost:27017
+3.	View/Create databases and collections visually
+If not installed:
+•	Download: https://www.mongodb.com/try/download/compass
+•	Install and connect to localhost:27017
+________________________________________
+
